@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-27 19:41",
+ "maj": "2026-11-28 15:26",
  "articles": [
   {
    "id": "66010",
@@ -6977,23 +6977,23 @@
  "matieres": [
   {
    "nom": "ALUMINIUM",
-   "dernier": 2813.0,
-   "variation": -0.35
+   "dernier": 2822.25,
+   "variation": 0.33
   },
   {
    "nom": "ARGENT (ONCE EN $)",
-   "dernier": 44.12,
-   "variation": 5.96
+   "dernier": 43.74,
+   "variation": -0.86
   },
   {
    "nom": "AVOINE",
-   "dernier": 353.25,
-   "variation": -2.42
+   "dernier": 348.0,
+   "variation": -1.49
   },
   {
    "nom": "BLÉ",
-   "dernier": 587.5,
-   "variation": -0.3
+   "dernier": 591.0,
+   "variation": 0.6
   },
   {
    "nom": "BOIS DE CONSTRUCTION",
@@ -7002,58 +7002,58 @@
   },
   {
    "nom": "CACAO",
-   "dernier": 5434.0,
-   "variation": 0.39
+   "dernier": 5499.0,
+   "variation": 1.2
   },
   {
    "nom": "CAFÉ",
-   "dernier": 275.65,
-   "variation": 2.64
-  },
-  {
-   "nom": "CAOUTCHOUC",
-   "dernier": 430.3,
-   "variation": 1.65
-  },
-  {
-   "nom": "COTON",
-   "dernier": 82.97,
-   "variation": 1.12
-  },
-  {
-   "nom": "CUIVRE",
-   "dernier": 5.43,
+   "dernier": 280.85,
    "variation": 1.89
   },
   {
+   "nom": "CAOUTCHOUC",
+   "dernier": 430.6,
+   "variation": 0.07
+  },
+  {
+   "nom": "COTON",
+   "dernier": 84.24,
+   "variation": 1.53
+  },
+  {
+   "nom": "CUIVRE",
+   "dernier": 5.52,
+   "variation": 1.54
+  },
+  {
    "nom": "GAZ NATUREL",
-   "dernier": 3.6,
-   "variation": 10.09
+   "dernier": 3.49,
+   "variation": -3.0
   },
   {
    "nom": "JUS D'ORANGE",
-   "dernier": 125.25,
-   "variation": -4.68
+   "dernier": 123.35,
+   "variation": -1.52
   },
   {
    "nom": "MAIS",
-   "dernier": 439.75,
-   "variation": 1.32
+   "dernier": 446.75,
+   "variation": 1.59
   },
   {
    "nom": "NICKEL",
-   "dernier": 15705.75,
-   "variation": 2.57
+   "dernier": 15812.75,
+   "variation": 0.68
   },
   {
    "nom": "OR (ONCE EN $)",
-   "dernier": 3671.25,
-   "variation": 2.94
+   "dernier": 3654.14,
+   "variation": -0.47
   },
   {
    "nom": "PALLADIUM",
-   "dernier": 913.93,
-   "variation": 3.57
+   "dernier": 895.99,
+   "variation": -1.96
   },
   {
    "nom": "PALM OIL FUTURES ($)",
@@ -7062,18 +7062,18 @@
   },
   {
    "nom": "PETROLE BRENT",
-   "dernier": 92.19,
-   "variation": 2.15
+   "dernier": 90.06,
+   "variation": -2.31
   },
   {
    "nom": "PETROLE WTI",
-   "dernier": 84.91,
-   "variation": 1.47
+   "dernier": 83.08,
+   "variation": -2.16
   },
   {
    "nom": "PLATINE",
-   "dernier": 1357.61,
-   "variation": 3.96
+   "dernier": 1333.18,
+   "variation": -1.8
   },
   {
    "nom": "RIZ FUTURES ($)",
@@ -7082,13 +7082,13 @@
   },
   {
    "nom": "SOJA",
-   "dernier": 1243.0,
-   "variation": 0.0
+   "dernier": 1264.0,
+   "variation": 1.69
   },
   {
    "nom": "SUCRE",
-   "dernier": 18.34,
-   "variation": 3.85
+   "dernier": 18.77,
+   "variation": 2.34
   },
   {
    "nom": "ZINC",
