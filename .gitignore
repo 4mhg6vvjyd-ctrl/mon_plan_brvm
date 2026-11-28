@@ -5,3 +5,8 @@ alertes_etat.json
 *_resultats.txt
 site/
 __pycache__/
+
+# Fichiers produits par les robots et les tests
+sante.json
+echecs_tests.txt
+sauvegarde_*

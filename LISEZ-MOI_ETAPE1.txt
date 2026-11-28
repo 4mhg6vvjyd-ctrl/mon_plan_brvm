@@ -1,0 +1,33 @@
+NAFA - ETAPE 1 : FIABILITE DE BASE
+==================================
+
+Ce qui est ajoute
+- Ecran de secours : en cas de panne d'affichage, un message clair remplace la page blanche.
+- Journal des erreurs : les erreurs des utilisateurs sont enregistrees (table "erreurs").
+- Statistiques anonymes : ecrans consultes et actions, sans nom ni e-mail (table "evenements"),
+  desactivables par chaque utilisateur dans Compte > Reglages.
+- Controle de sante chaque soir (brvm_sante.py) : si l'application est cassee, elle n'est PAS publiee
+  et la version precedente reste en ligne ; un e-mail vous previent.
+- 15 tests automatiques (dossier tests/) lances avant chaque publication.
+- Sauvegarde chiffree de la base chaque lundi (brvm_sauvegarde.py), gardee 90 jours dans GitHub,
+  et rapport de la semaine par e-mail (sante + statistiques).
+
+A faire une seule fois
+1. Supabase > SQL Editor : executer sql/03_statistiques_erreurs.sql
+2. GitHub > Settings > Secrets and variables > Actions > New repository secret :
+   - ADMIN_EMAIL : votre adresse (plusieurs adresses separees par des virgules possibles)
+   - SAUVEGARDE_MOT_DE_PASSE : une phrase longue (16 caracteres minimum).
+     La noter aussi ailleurs (papier, gestionnaire de mots de passe) : sans elle, une sauvegarde est illisible.
+3. Envoyer le contenu de ce ZIP a la racine du depot, puis lancer les deux workflows a la main :
+   "Mise a jour quotidienne BRVM" et "Sauvegarde et rapport de la semaine".
+
+Statistiques
+- Supabase > SQL Editor : copier une requete de sql/statistiques_requetes.sql, puis Run.
+- Un resume arrive aussi chaque lundi par e-mail.
+
+Restaurer une sauvegarde (en cas de probleme grave)
+- GitHub > Actions > "Sauvegarde et rapport de la semaine" > un lancement > telecharger le fichier.
+- Sur un ordinateur avec Python : definir SUPABASE_URL, SUPABASE_SECRET_KEY (projet cible) et
+  SAUVEGARDE_MOT_DE_PASSE, puis :  python brvm_sauvegarde.py verifier sauvegarde_XXXX.nafa
+  puis :  python brvm_sauvegarde.py restaurer sauvegarde_XXXX.nafa
+- A essayer une fois sur un second projet Supabase gratuit, pour s'assurer que tout fonctionne.

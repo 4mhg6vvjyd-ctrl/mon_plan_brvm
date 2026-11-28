@@ -15,8 +15,17 @@ BALISES = ('<meta name="theme-color" content="#2a3f8f">\n<link rel="manifest" hr
 ENREGISTREMENT = 'if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => { /* hors ligne indisponible */ }); }); }\n'
 
 
+def version():
+    """Numero de version affiche dans l'application (date de construction + debut du commit)."""
+    return time.strftime("%Y.%m.%d-%H%M") + ("-" + os.environ["GITHUB_SHA"][:7] if os.environ.get("GITHUB_SHA") else "")
+
+
+def avec_version(page):
+    return page.replace('const APP_VERSION = "dev";', 'const APP_VERSION = "%s";' % version(), 1)
+
+
 def main():
-    h = open("brvm_assistant.html", encoding="utf-8").read()
+    h = avec_version(open("brvm_assistant.html", encoding="utf-8").read())
     if "manifest.webmanifest" not in h:
         h = re.sub(r'(<meta name="viewport"[^>]*>\n)', lambda m: m.group(1) + BALISES, h, count=1)
         h = h.replace("rendre();\n</script>", "rendre();\n" + ENREGISTREMENT + "</script>", 1)
@@ -30,7 +39,7 @@ def main():
     if os.path.exists("obligations.json"):
         shutil.copy("obligations.json", os.path.join(SORTIE, "obligations.json"))
     # Versions marque blanche (une par fichier marques/*.json), branchees sur les comptes en ligne
-    brut = open("brvm_assistant.html", encoding="utf-8").read()
+    brut = avec_version(open("brvm_assistant.html", encoding="utf-8").read())
     for f in sorted(glob.glob(os.path.join("marques", "*.json"))):
         m = json.load(open(f, encoding="utf-8"))
         m["serveur"] = True
