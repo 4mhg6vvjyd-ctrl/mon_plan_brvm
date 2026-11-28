@@ -1,0 +1,43 @@
+name: Sauvegarde et rapport de la semaine
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sauvegarde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      SAUVEGARDE_MOT_DE_PASSE: ${{ secrets.SAUVEGARDE_MOT_DE_PASSE }}
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      EXPEDITEUR_EMAIL: ${{ secrets.EXPEDITEUR_EMAIL }}
+      ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exporter et chiffrer la base
+        run: python brvm_sauvegarde.py exporter
+      - name: Vérifier que la sauvegarde se rouvre
+        run: python brvm_sauvegarde.py verifier sauvegarde_*.nafa
+      - name: Conserver la sauvegarde 90 jours (fichier chiffré)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sauvegarde-${{ github.run_number }}
+          path: sauvegarde_*.nafa
+          retention-days: 90
+      - name: Rapport de la semaine (santé et statistiques)
+        run: python brvm_sante.py --hebdo --ne-pas-bloquer
+      - name: Prévenir en cas d'échec
+        if: failure()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python nafa_commun.py --echec "Sauvegarde de la semaine"
