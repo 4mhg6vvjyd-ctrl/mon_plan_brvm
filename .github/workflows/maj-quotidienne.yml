@@ -2,8 +2,8 @@ name: Mise à jour quotidienne BRVM
 
 on:
   schedule:
-    - cron: "45 18 * * 1-5"   # chaque jour ouvré à 18 h 45 (heure UTC, qui est aussi l'heure du Mali)
-  workflow_dispatch:           # permet aussi de la lancer à la main depuis l'onglet Actions
+    - cron: "45 18 * * 1-5"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -43,11 +43,37 @@ jobs:
           python brvm_assistant.py --sans-ouverture
           python preparer_site.py
 
+      - name: Contrôler la santé des données (bloque la publication si l'application est cassée)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          EXPEDITEUR_EMAIL: ${{ secrets.EXPEDITEUR_EMAIL }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+        run: python brvm_sante.py
+
+      - name: Installer le navigateur de test
+        run: |
+          pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+
+      - name: Tests automatiques (un seul échec bloque la publication)
+        run: python tests/lancer_tests.py
+
+      - name: Envoyer les alertes par e-mail
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          EXPEDITEUR_EMAIL: ${{ secrets.EXPEDITEUR_EMAIL }}
+          APP_URL: https://4mhg6vvjyd-ctrl.github.io/mon_plan_brvm/
+        run: python brvm_alertes.py
+
       - name: Enregistrer les données pour les exécutions suivantes
         run: |
           git config user.name "robot-brvm"
           git config user.email "robot-brvm@users.noreply.github.com"
-          git add brvm_donnees brvm_dividendes actualites.json candidats.json brvm_assistant.html fondamentaux.json obligations.json || true
+          git add brvm_donnees brvm_dividendes actualites.json candidats.json brvm_assistant.html fondamentaux.json obligations.json indices.json || true
           git commit -m "Données du $(date -u +%F)" || echo "Rien de nouveau à enregistrer"
           git push || echo "Enregistrement impossible"
 
@@ -64,3 +90,20 @@ jobs:
     steps:
       - id: deploiement
         uses: actions/deploy-pages@v4
+
+  prevenir:
+    needs: [maj, publier]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prévenir l'administrateur par e-mail
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          EXPEDITEUR_EMAIL: ${{ secrets.EXPEDITEUR_EMAIL }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python nafa_commun.py --echec "Mise à jour quotidienne"
